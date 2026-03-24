@@ -18,15 +18,18 @@ export default function DataTable({ meteorites }: DataTableProps) {
         <table id="data-table">
           <thead>
             <tr>
-              <th>NAME</th><th>YEAR</th><th>CLASS</th>
+              <th>ID</th><th>NAME</th><th>DISCOVERED</th>
+              <th>ARRIVAL TIME</th><th>CLASS</th>
               <th>MASS(g)</th><th>LAT</th><th>LONG</th><th>THREAT</th>
             </tr>
           </thead>
           <tbody>
             {meteorites.map((m, i) => (
-              <tr key={`${m.name}-${i}`}>
+              <tr key={`${m.id}-${i}`}>
+                <td>{m.id}</td>
                 <td>{m.name}</td>
-                <td>{m.year || '—'}</td>
+                <td>{m.discoveredAt || '—'}</td>
+                <td>{m.arrivalTime || '—'}</td>
                 <td className="col-class">{m.class}</td>
                 <td className="col-mass">{m.mass ? m.mass.toLocaleString() : '—'}</td>
                 <td>{m.lat ? m.lat.toFixed(2) : '—'}</td>

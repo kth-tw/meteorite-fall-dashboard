@@ -1,6 +1,9 @@
 export interface Meteorite {
+  id: string;
   name: string;
   year: number;
+  discoveredAt: string;
+  arrivalTime: string;
   class: string;
   mass: number;
   lat: number;
@@ -14,13 +17,4 @@ export interface IncomingThreat {
   vel: string;
   level: 'lv1' | 'lv2' | 'lv3' | 'lv4' | 'lv5';
   eta: string;
-}
-
-export interface NasaMeteorite {
-  name?: string;
-  year?: string;
-  recclass?: string;
-  mass?: string;
-  reclat?: string;
-  reclong?: string;
 }
